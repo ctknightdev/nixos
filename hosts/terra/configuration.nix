@@ -18,6 +18,7 @@
     "${self}/system/programs/helium.nix"
     "${self}/system/programs/1password.nix"
     "${self}/system/programs/lact.nix"
+    "${self}/system/programs/luciole.nix"
     "${self}/system/programs/minecraft.nix"
     "${self}/system/programs/ld.nix"
     "${self}/system/programs/obs.nix"
@@ -185,6 +186,10 @@
     trusted-public-keys = [
       "nix-citizen.cachix.org-1:lPMkWc2X8XD4/7YPEEwXKKBg+SVbYTVrAaLA2wQTKCo="
       #      "nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4="
+    ];
+    extra-substituters = [ "https://umbriel.cachix.org" ];
+    extra-trusted-public-keys = [
+      "umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="
     ];
   };
 
