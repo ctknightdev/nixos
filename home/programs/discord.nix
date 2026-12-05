@@ -78,7 +78,6 @@
         fixCodeblockGap.enable = true; # removes gap between codeblocks and text below it
         fixImagesQuality.enable = true; # loads images at their original resolution
         fixSpotifyEmbeds.enable = true; # allows customizing volume of spotify embeds
-        fixYoutubeEmbeds.enable = true; # bypasses youtube videos that are blocked from playing in discord
         forceOwnerCrown.enable = true; # places owner crown next to owner's username
         friendInvites.enable = true; # adds slash commands for friend invites
         fullSearchContext.enable = true; # adds more options in message context menu searching
@@ -183,7 +182,6 @@
         webKeybinds.enable = true; # adds keybinds from web discord
         webRichPresence.enable = true; # arRPC client plugin for rich presencce
         webScreenShareFixes.enable = true; # removes the bitrate cap on clients
-        youtubeAdblock.enable = true; # blocks ads in youtube embeds and watch together
       };
     };
 
@@ -202,7 +200,6 @@
         moreCommands.enable = true; # adds many fun commands
         # moreKaomoji.enable = true; # adds more Kaomojis (table flip style, etc.)
         moreUserTags.enable = true; # adds tags labeling apps, webhooks, mods, admins, etc.
-        fixYoutubeEmbeds.enable = true; # adds description to embedded youtube videos
       };
     };
 
@@ -221,7 +218,6 @@
         moreCommands.enable = true; # adds many fun commands
         # moreKaomoji.enable = true; # adds more Kaomojis (table flip style, etc.)
         moreUserTags.enable = true; # adds tags labeling apps, webhooks, mods, admins, etc.
-        fixYoutubeEmbeds.enable = true; # adds description to embedded youtube videos
       };
     };
 
