@@ -24,7 +24,6 @@ in
     "${self}/home/niri"
     "${self}/home/programs/umbriel.nix"
     "${self}/home/programs/browsers"
-    "${self}/home/programs/desktop"
     "${self}/home/programs/editors"
 
     "${self}/home/programs/gamedev/godot.nix"
