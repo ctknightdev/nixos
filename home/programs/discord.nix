@@ -65,11 +65,11 @@ _: {
         disableCallIdle.enable = true; # disables getting kicked from DM voice calls for inactivity
         dontRoundMyTimestamps.enable = true; # rounds timestamps down instead of up
         experiments = {
-          enable = true; # allows enabling development experiements in settings
+          enable = true; # allows enabling development experiments in settings
           toolbarDevMenu = true; # changes the help menu in top right corner to a dev menu
         };
         # f8Break.enable = true; # pause client when pressing F8 with devtools and breakpoints
-        fakeProfileThemes.enable = true; # allows profile themeing by using invisible encoding in bio
+        fakeProfileThemes.enable = true; # allows profile theming by using invisible encoding in bio
         favoriteEmojiFirst.enable = true; # moves favorite emojis first in autocomplete
         fixCodeblockGap.enable = true; # removes gap between codeblocks and text below it
         fixImagesQuality.enable = true; # loads images at their original resolution
@@ -102,7 +102,7 @@ _: {
           enable = true; # applies notification settings on new server joins
           # Values: 0 = All messages, 1 = Only @mentions, 2 = Nothing, 3 = Server default'';
           messages = 1;
-          role = false; # supress role @mentions
+          role = false; # suppress role @mentions
         };
         noBlockedMessages.enable = true; # hide blocked / ignored messages from chat
         noDevtoolsWarning.enable = true; # disables "HOLD UP" message in console

@@ -56,7 +56,7 @@ in
     #   "spotify_player"
     # ];
 
-    # 1Passord quick access
+    # 1Password quick access
     "Mod+p".action = spawn [
       "${pkgs._1password-gui}/bin/1password"
       "--quick-access"

@@ -37,8 +37,8 @@ This repository contains my personal NixOS configuration for a customized deskto
   - **`disable_usb_wakeup.sh`**: Disables a few annoying USB devices from waking the computer from suspend
   - **`eso-trade-update.sh`**: Updates pricing data for add-ons in the game Elder Scrolls Online
   - **`fetch-addon.sh`**: Gets extension IDs for Firefox given the extension's URL
-  - **`proton-wine.sh`**: Fixes a rarely reoccuring issue where Proton and Wine would disagree
-  - **`rdo-private.sh`**: Manages firewall rules in order to force a private lobby in Red Dead Online (occassionally breaks)
+  - **`proton-wine.sh`**: Fixes a rarely reoccurring issue where Proton and Wine would disagree
+  - **`rdo-private.sh`**: Manages firewall rules in order to force a private lobby in Red Dead Online (occasionally breaks)
   - **`restart-noctalia.sh`**: Restarts the Noctalia Shell process, commonly needed after updating flakes and packages
 
 
@@ -61,7 +61,7 @@ Don't forget to change usernames and secrets management if applicable
 Feel free to customize and contribute!
 
 ## See Also
-* [NixOS](https://nixos.org/): The declaritive operating system used to make this all possible
+* [NixOS](https://nixos.org/): The declarative operating system used to make this all possible
 * [NixOS & Flakes Book](https://nixos-and-flakes.thiscute.world/introduction/): Incredible written learning resource for getting started
 * [Vimjoyer](https://www.youtube.com/@vimjoyer): Video resources for getting started with Nix concepts
 * [Niri](https://github.com/YaLTeR/niri): Window manager used for this setup. Offers infinite horizontal scrolling

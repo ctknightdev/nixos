@@ -51,7 +51,7 @@
     inputs.agenix.packages.${stdenv.hostPlatform.system}.default # Nix secrets management
     sops # Nix secrets management
     direnv # Shell extension managing environment variables
-    base16-schemes # Themeing
+    base16-schemes # Theming
     ddcutil
     localsend # AirDrop alternative
     inputs.hyprpolkitagent.packages.${stdenv.hostPlatform.system}.default
