@@ -64,6 +64,7 @@ with pkgs;
   gh
   nixfmt
   statix
+  just
   black
   iloader # tool to sideload .ipa  on apple devices
 
