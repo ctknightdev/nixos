@@ -5,12 +5,12 @@
 }:
 {
   home.packages = with pkgs; [
+    cargo
+    clippy
     nil
     nixfmt
-    cargo
-    rustc
     rust-analyzer
-    clippy
+    rustc
     typos
     typos-lsp
   ];
@@ -18,14 +18,15 @@
   programs.zed-editor = {
     enable = true;
     extensions = [
-      "nix"
-      "toml"
-      "gleam"
-      "gdscript"
       "catppuccin"
       "catppuccin-icons"
-      "vhs"
+      "gdscript"
+      "gleam"
+      "justfile"
+      "nix"
+      "toml"
       "typos"
+      "vhs"
     ];
     userKeymaps = [
       {
