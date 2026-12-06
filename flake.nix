@@ -160,6 +160,9 @@
 
             # Secret scanner
             ripsecrets.enable = true;
+
+            # Spellcheck
+            typos.enable = true;
           };
         };
       });
