@@ -6,7 +6,6 @@
 }:
 
 let
-  amethyst = pkgs.callPackage "${self}/pkgs/amethyst.nix" { };
   iloader = pkgs.callPackage "${self}/pkgs/iloader.nix" { };
   # proton-drive-cli = pkgs.callPackage "${self}/pkgs/proton-drive-cli.nix" { };
 in
@@ -30,7 +29,7 @@ with pkgs;
   # winetricks
   mono
   sc-controller
-  amethyst # Linux modding client
+  amethyst-mod-manager # Linux modding client
   # minion # ESO modding tool
 
   # Games
