@@ -1,9 +1,4 @@
-{
-  inputs,
-  ...
-}:
-
-{
+{ inputs, ... }: {
   imports = [
     inputs.xremap-flake.homeManagerModules.default
   ];
@@ -15,15 +10,17 @@
     withNiri = true;
 
     # Modmap for single key rebinds
-    config.modmap = [{
-      name = "Global";
-      remap = {
-        "CapsLock" = {
-          held = "CTRL_R";
-          alone = "ESC";
+    config.modmap = [
+      {
+        name = "Global";
+        remap = {
+          "CapsLock" = {
+            held = "CTRL_R";
+            alone = "ESC";
+          };
         };
-      };
-    }];
+      }
+    ];
 
     # Keymap for key combo rebinds
     # config.keymap = [{

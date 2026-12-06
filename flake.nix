@@ -9,6 +9,10 @@
       url = "github:nix-community/disko/latest";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    git-hooks = {
+      url = "github:cachix/git-hooks.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     helium = {
       url = "github:oxcl/nix-flake-helium-browser";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -66,6 +70,7 @@
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    systems.url = "github:nix-systems/default";
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
     xremap-flake = {
       url = "github:xremap/nix-flake";
@@ -83,10 +88,14 @@
   outputs =
     {
       self,
+      systems,
       nixpkgs,
       nix-citizen,
       ...
     }@inputs:
+    let
+      forEachSystem = nixpkgs.lib.genAttrs (import systems);
+    in
     {
 
       # Expose NixOS configuration
@@ -134,5 +143,40 @@
           }
         ];
       };
+
+      # Run the hooks with `nix fmt`.
+      formatter = forEachSystem (system: self.checks.${system}.pre-commit-check.formatter);
+
+      # Run the hooks in a sandbox with `nix flake check`.
+      # Read-only filesystem and no internet access.
+      checks = forEachSystem (system: {
+        pre-commit-check = inputs.git-hooks.lib.${system}.run {
+          src = ./.;
+          hooks = {
+            # Nix
+            nixfmt.enable = true;
+            statix.enable = true;
+            nil.enable = true;
+
+            # Secret scanner
+            ripsecrets.enable = true;
+          };
+        };
+      });
+
+      # Enter a development shell with `nix develop`.
+      # The hooks will be installed automatically.
+      # Or run pre-commit manually with `nix develop -c pre-commit run --all-files`
+      devShells = forEachSystem (system: {
+        default =
+          let
+            pkgs = nixpkgs.legacyPackages.${system};
+            inherit (self.checks.${system}.pre-commit-check) shellHook enabledPackages;
+          in
+          pkgs.mkShell {
+            inherit shellHook;
+            buildInputs = enabledPackages;
+          };
+      });
     };
 }

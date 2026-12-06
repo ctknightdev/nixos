@@ -1,7 +1,4 @@
-{
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 # let
 #   mcsrPkgs = inputs.mcsr-nixos.packages.${pkgs.stdenv.hostPlatform.system};
 # in
@@ -39,6 +36,5 @@
         "/opt/temurin-8"
       ];
     })
-
   ];
 }

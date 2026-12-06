@@ -1,8 +1,4 @@
-{
-  ...
-}:
-
-{
+_: {
   services.arrpc.enable = true;
 
   programs.nixcord = {
@@ -234,6 +230,5 @@
     #     vencordToolbox.enable = true;
     #   };
     # };
-
   };
 }

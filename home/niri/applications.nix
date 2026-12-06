@@ -1,8 +1,4 @@
-{
-  pkgs,
-}:
-
-{
+{ pkgs }: {
   #  browser = "${pkgs.firefox}/bin/firefox";
   browser = "zen-beta";
   terminal = "ghostty";

@@ -3,7 +3,6 @@
   # config,
   ...
 }:
-
 {
   imports = [
     inputs.noctalia.homeModules.default

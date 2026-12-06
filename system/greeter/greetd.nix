@@ -1,8 +1,4 @@
-{
-  ...
-}:
-
-{
+_: {
   services.greetd = {
     enable = true;
     settings = {

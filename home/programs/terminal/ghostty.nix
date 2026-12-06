@@ -1,8 +1,4 @@
-{
-  ...
-}:
-
-{
+_: {
   programs.ghostty = {
     enable = true;
     settings = {

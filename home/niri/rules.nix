@@ -1,8 +1,4 @@
-{
-  ...
-}:
-
-{
+_: {
   programs.niri.settings = {
     layer-rules = [
       {

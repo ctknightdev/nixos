@@ -3,7 +3,6 @@
   pkgs,
   ...
 }:
-
 let
   apps = import ./applications.nix { inherit pkgs; };
 

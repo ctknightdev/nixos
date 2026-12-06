@@ -3,7 +3,6 @@
   lib,
   ...
 }:
-
 {
   programs.vscodium = {
     enable = true;

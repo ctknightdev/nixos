@@ -1,8 +1,4 @@
-{
-  ...
-}:
-
-{
+_: {
   programs._1password.enable = true;
 
   # Needed for browser extensions to connect to desktop

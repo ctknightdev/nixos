@@ -1,9 +1,4 @@
-{
-  pkgs,
-  ...
-}:
-
-{
+{ pkgs, ... }: {
   # check chromium-nixos.nix
   programs.chromium = {
     enable = true;

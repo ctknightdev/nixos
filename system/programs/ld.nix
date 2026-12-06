@@ -3,7 +3,6 @@
   inputs,
   ...
 }:
-
 {
   environment.systemPackages = with pkgs; [
     inputs.nix-alien.packages.${stdenv.hostPlatform.system}.nix-alien
@@ -16,7 +15,7 @@
     # ^ this doesn't work the list here is weird
     # based on LSB 5.0
     # reference: http://refspecs.linuxfoundation.org/LSB_5.0.0/LSB-Common/LSB-Common/requirements.html#RLIBRARIES
-    libraries = with pkgs;  [
+    libraries = with pkgs; [
       # Core
       glibc
       gcc.cc
@@ -41,7 +40,6 @@
       libcap
       dbus
       libuuid
-
 
       # Desktop
 
@@ -106,7 +104,6 @@
       # Trial Use
       libpng
       gtk3
-
     ];
   };
   services = {

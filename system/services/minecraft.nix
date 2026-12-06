@@ -3,7 +3,6 @@
   inputs,
   ...
 }:
-
 {
   imports = [ inputs.nix-minecraft.nixosModules.minecraft-servers ];
   nixpkgs.overlays = [ inputs.nix-minecraft.overlay ];
@@ -47,7 +46,7 @@
           difficulty = "hard";
           simulation-distance = 10;
           level-seed = "";
-          motd="Purpur Server Test";
+          motd = "Purpur Server Test";
           server-port = 25567;
         };
       };

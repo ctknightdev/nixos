@@ -1,8 +1,4 @@
-{
-  inputs,
-  ...
-}:
-{
+{ inputs, ... }: {
   imports = [
     inputs.luciole.nixosModules.default
   ];

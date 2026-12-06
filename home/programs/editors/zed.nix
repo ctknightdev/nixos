@@ -3,8 +3,18 @@
   pkgs,
   ...
 }:
-
 {
+  home.packages = with pkgs; [
+    nil
+    nixfmt
+    cargo
+    rustc
+    rust-analyzer
+    clippy
+    typos
+    typos-lsp
+  ];
+
   programs.zed-editor = {
     enable = true;
     extensions = [
@@ -15,11 +25,23 @@
       "catppuccin"
       "catppuccin-icons"
       "vhs"
+      "typos"
     ];
-    extraPackages = with pkgs; [
-      nil
-      nixd
-      nixfmt
+    userKeymaps = [
+      {
+        context = "Editor && edit_prediction";
+        bindings = {
+          "tab" = "editor::AcceptEditPrediction";
+          "alt-l" = null;
+        };
+      }
+      {
+        context = "Editor && (edit_prediction && (showing_completions || in_leading_whitespace))";
+        bindings = {
+          "alt-tab" = "editor::AcceptEditPrediction";
+          "alt-l" = null;
+        };
+      }
     ];
     userSettings = {
       features = {
@@ -29,8 +51,6 @@
         metrics = false;
       };
       vim_mode = false;
-      #      ui_font_size = 16;
-      #      buffer_font_size = 14;
 
       terminal = {
         alternate_scroll = "off";
@@ -58,31 +78,28 @@
         light = "Catppuccin Latte";
         dark = "Catppuccin Mocha";
       };
+      soft_wrap = "editor_width";
+      current_line_highlight = "line";
       show_whitespaces = "all";
-
-      lsp = {
-        nil = {
-          binary.path = "/run/current-system/sw/bin/nil";
-          autoArchive = true;
-        };
-        # nixd = {
-        #   binary.path = "/run/current-system/sw/bin/nixd";
-        # };
+      tabs = {
+        file_icons = true;
+        git_status = true;
       };
+      indent_guides = {
+        enabled = true;
+        coloring = "indent_aware";
+      };
+
+      show_edit_predictions = true;
+      features = {
+        edit_prediction_provider = "zed";
+      };
+
+      lsp = import ./_lsp.nix;
 
       languages = {
         Nix = {
-          language_servers = [
-            "nil"
-            "!nixd"
-          ];
-          formatter.external = {
-            command = "nixfmt";
-            arguments = [
-              "--quiet"
-              "--"
-            ];
-          };
+          language_servers = [ "nil" ];
         };
       };
     };

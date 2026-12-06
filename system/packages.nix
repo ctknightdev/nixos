@@ -3,7 +3,6 @@
   inputs,
   ...
 }:
-
 {
   # Fixes packages relying on nix to use lix
   nixpkgs.overlays = [

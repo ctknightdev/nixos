@@ -1,53 +1,53 @@
-{
-  pkgs,
-  ...
-}:
+{ pkgs, ... }: {
+  programs = {
+    steam = {
+      enable = true;
+      package =
+        with pkgs;
+        steam.override {
+          extraPkgs = pkgs: [
+            gamemode
 
-{
-  hardware.steam-hardware.enable = true;
-  programs.steam = {
-    enable = true;
-    package =
-      with pkgs;
-      steam.override {
-        extraPkgs = pkgs: [
-          gamemode
+            # Extra packages added for FAF - Forged Alliance Forever
+            jq
+            cabextract
+            wget
+            pkgsi686Linux.libpulseaudio
+            pkgsi686Linux.freetype
+            pkgsi686Linux.libXcursor
+            pkgsi686Linux.libXcomposite
+            pkgsi686Linux.libXi
+          ];
+        };
+      remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
+      dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
+      localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network Game Transfers
+      gamescopeSession.enable = true;
+      protontricks.enable = true;
+    };
 
-          # Extra packages added for FAF - Forged Alliance Forever
-          jq
-          cabextract
-          wget
-          pkgsi686Linux.libpulseaudio
-          pkgsi686Linux.freetype
-          pkgsi686Linux.libXcursor
-          pkgsi686Linux.libXcomposite
-          pkgsi686Linux.libXi
-        ];
-      };
-    remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
-    dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
-    localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network Game Transfers
-    gamescopeSession.enable = true;
-    protontricks.enable = true;
+    gamescope = {
+      enable = true;
+      capSysNice = false;
+      args = [
+        "--rt"
+        "--expose-wayland"
+      ];
+    };
+
+    gamemode.enable = true;
   };
 
-  programs.gamescope = {
-    enable = true;
-    capSysNice = false;
-    args = [
-      "--rt"
-      "--expose-wayland"
+  hardware = {
+    steam-hardware.enable = true;
+
+    # OpenGL and Vulkan configuration
+    graphics.enable = true;
+    graphics.extraPackages = with pkgs; [
+      vulkan-loader
+      vulkan-tools
     ];
   };
-
-  programs.gamemode.enable = true;
-
-  # OpenGL and Vulkan configuration
-  hardware.graphics.enable = true;
-  hardware.graphics.extraPackages = with pkgs; [
-    vulkan-loader
-    vulkan-tools
-  ];
 
   environment.systemPackages = with pkgs; [
     libusb1 # Used for VR devices

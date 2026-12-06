@@ -1,8 +1,4 @@
-{
-  pkgs,
-  ...
-}:
-
+{ pkgs, ... }:
 let
   brightnessScript = pkgs.writeShellScriptBin "brightness" ''
     BUS=10

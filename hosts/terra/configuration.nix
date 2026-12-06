@@ -6,7 +6,6 @@
   self,
   ...
 }:
-
 {
   imports = [
     ./hardware-configuration.nix
@@ -119,12 +118,12 @@
     #    kernelPackages = pkgs.linuxPackages_zen;
     #    kernelPackages = pkgs.linuxPackages_cachyos;
     # initrd = {
-      #      luks.devices = {
-      #        root = {
-      #          device = "/dev/disk/by-uuid/dddd0efc-2082-4af1-981d-998a19c607d3";
-      #          preLVM = true;
-      #        };
-      #      };
+    #      luks.devices = {
+    #        root = {
+    #          device = "/dev/disk/by-uuid/dddd0efc-2082-4af1-981d-998a19c607d3";
+    #          preLVM = true;
+    #        };
+    #      };
     # };
     # Needed for Star Citizen
     kernel.sysctl = {

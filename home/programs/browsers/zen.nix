@@ -4,7 +4,6 @@
   config,
   ...
 }:
-
 {
   imports = [
     inputs.zen-browser.homeModules.beta
@@ -81,7 +80,6 @@
 
           "gfx.webrender.all" = true;
           "network.http.http3.enabled" = true;
-
         };
       };
 

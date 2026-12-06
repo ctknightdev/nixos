@@ -4,7 +4,6 @@
   config,
   ...
 }:
-
 {
   imports = [ inputs.nixflix.nixosModules.default ];
 

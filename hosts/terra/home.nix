@@ -6,7 +6,6 @@
   lib,
   ...
 }:
-
 let
   allPackages = import ./packages.nix { inherit pkgs inputs self; };
   cursorPkg = pkgs.catppuccin-cursors.mochaDark;
@@ -14,11 +13,13 @@ let
   cursorSize = 24;
 in
 {
-  home.username = "chris";
-  home.homeDirectory = "/home/chris";
+  home = {
+    username = "chris";
+    homeDirectory = "/home/chris";
 
-  # Create .face file for application profile pictures
-  home.file.".face".source = "${self}/assets/profile.jpg";
+    # Create .face file for application profile pictures
+    file.".face".source = "${self}/assets/profile.jpg";
+  };
 
   imports = [
     "${self}/home/niri"

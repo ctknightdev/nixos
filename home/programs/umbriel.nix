@@ -1,5 +1,4 @@
-{ inputs, ... }:
-{
+{ inputs, ... }: {
   imports = [ inputs.umbriel.homeModules.default ];
 
   programs.umbriel = {
