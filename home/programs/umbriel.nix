@@ -1,5 +1,9 @@
-{ inputs, ... }: {
+{ inputs, pkgs, ... }: {
   imports = [ inputs.umbriel.homeModules.default ];
+
+  home.packages = with pkgs; [
+    kitty
+  ];
 
   programs.umbriel = {
     enable = true;
