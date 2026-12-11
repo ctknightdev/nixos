@@ -1,4 +1,13 @@
-_: {
+{ pkgs, ... }: {
+
+  security.pam.services.greetd.text = ''
+    auth      substack      login
+    account   include       login
+    password  substack      login
+    session   optional      ${pkgs.pam_fde_boot_pw}/lib/security/pam_fde_boot_pw.so inject_for=gkr
+    session   include       login
+  '';
+
   services.greetd = {
     enable = true;
     settings = {
